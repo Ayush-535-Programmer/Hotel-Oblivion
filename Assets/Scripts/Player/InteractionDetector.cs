@@ -57,6 +57,19 @@ namespace HotelOblivion.Player
                 playerCamera = GetComponentInChildren<Camera>() ?? Camera.main;
             }
 
+            if (promptText == null)
+            {
+                TMP_Text[] allTexts = FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                for (int i = 0; i < allTexts.Length; i++)
+                {
+                    if (allTexts[i] != null && allTexts[i].name == "InteractPromptText")
+                    {
+                        promptText = allTexts[i];
+                        break;
+                    }
+                }
+            }
+
             ApplyPromptUI(false, string.Empty, force: true);
         }
 
@@ -122,6 +135,11 @@ namespace HotelOblivion.Player
 
         private void ApplyPromptUI(bool hasTarget, string prompt, bool force)
         {
+            if (promptText != null && hasTarget && !promptText.gameObject.activeSelf)
+            {
+                promptText.gameObject.SetActive(true);
+            }
+
             if (!force && hasTarget == _lastHadTarget && string.Equals(prompt, _lastPrompt, System.StringComparison.Ordinal))
             {
                 return;

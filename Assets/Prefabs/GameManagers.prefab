@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &201500977401726192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3298566566530402636}
+  - component: {fileID: 1085623070027949688}
+  - component: {fileID: 3731056282768719094}
+  - component: {fileID: 6607041708221190021}
+  - component: {fileID: 1983802921384538421}
+  - component: {fileID: 5586343625134479679}
+  m_Layer: 0
+  m_Name: GameManagers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3298566566530402636
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201500977401726192}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.42195, y: 0, z: -0.49151}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1085623070027949688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201500977401726192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a0145521e92f754ebe4e8bd09b711f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotelOblivion.Story.HotelStateManager
+  _state:
+    clerkTrust: 1
+    knowsMantra: 0
+    rekTainted: 0
+    followedRek: 0
+    hasWard: 0
+    clerkSummoned: 0
+    rekRescued: 0
+    rescuedWithMimic: 0
+    frontDoorsUnlocked: 0
+    cellarSealedByBypass: 0
+    bellShatteredByWard: 0
+    clerkProvokeCount: 0
+    currentObjectiveText: Check in at the Reception Desk
+    isAct3WarTableRead: 0
+    ritualOrder: 000000000100000002000000i
+    rekAlcoveSide: 0
+    rekCodeWord: 
+--- !u!114 &3731056282768719094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201500977401726192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ca4ce29e9992444cb88293951f79591, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotelOblivion.Story.GlobalClockManager
+  inGameMinutesPerRealMinute: 7.5
+  clockRunning: 0
+--- !u!114 &6607041708221190021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201500977401726192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56beee35b9f4d324f95121fd624ce497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotelOblivion.Story.CheckpointRewindManager
+  playerMotor: {fileID: 0}
+  inventorySystem: {fileID: 0}
+  diegeticGear: {fileID: 0}
+  masterItemDatabase:
+  - {fileID: 11400000, guid: 34c9665d30bd9884e80e8d8b59f021b5, type: 2}
+  freeRewindsPerRun: 1
+--- !u!114 &1983802921384538421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201500977401726192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 813436a9d7d0c4e4098440d4ddc22f4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotelOblivion.Story.MetaProgressSave
+--- !u!114 &5586343625134479679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201500977401726192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba06115dcefcd404faa98e32cbb34e09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotelOblivion.Story.Phase1CoreBridge
+  diegeticGear: {fileID: 0}
+  stateManager: {fileID: 1085623070027949688}
+  clockManager: {fileID: 3731056282768719094}
+  checkpointManager: {fileID: 6607041708221190021}

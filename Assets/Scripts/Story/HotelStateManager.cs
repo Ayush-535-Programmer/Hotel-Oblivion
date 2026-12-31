@@ -81,6 +81,7 @@ namespace HotelOblivion.Story
                 frontDoorsUnlocked = false,
                 cellarSealedByBypass = false,
                 bellShatteredByWard = false,
+                vaultSealed = false,
                 clerkProvokeCount = 0,
                 currentObjectiveText = DefaultObjective,
                 isAct3WarTableRead = false,
@@ -201,6 +202,16 @@ namespace HotelOblivion.Story
         }
 
         /// <summary>
+        /// Marks the Cracked Seal Vault as permanently sealed and unlocks the hotel Front Doors.
+        /// </summary>
+        public void SetVaultSealed()
+        {
+            _state.vaultSealed = true;
+            _state.frontDoorsUnlocked = true;
+            NotifyStateChanged();
+        }
+
+        /// <summary>
         /// Sets whether the Act 3 Office War Table has been read.
         /// </summary>
         public void SetWarTableRead(bool read)
@@ -253,27 +264,27 @@ namespace HotelOblivion.Story
         /// </summary>
         public EndingId EvaluateEscapeEnding()
         {
-            if (_state.rescuedWithMimic)
-            {
-                return EndingId.PassengerWhoShouldntBeThere;
-            }
-
-            if (_state.clerkSummoned)
-            {
-                return EndingId.NightManagersDebt;
-            }
-
-            if (_state.rekRescued && CanPerformBestVaultRitual())
+            if (_state.vaultSealed && CanPerformBestVaultRitual())
             {
                 return EndingId.DawnBreaksOverOblivion;
             }
 
-            if (_state.rekRescued)
+            if (_state.clerkSummoned && _state.rekRescued)
             {
-                return EndingId.OutBeforeThree;
+                return EndingId.NightManagersDebt;
             }
 
-            return EndingId.EmptyBackseat;
+            if (_state.cellarSealedByBypass || (!_state.rekRescued && !_state.rescuedWithMimic))
+            {
+                return EndingId.EmptyBackseat;
+            }
+
+            if (_state.rescuedWithMimic || _state.rekTainted)
+            {
+                return EndingId.PassengerWhoShouldntBeThere;
+            }
+
+            return EndingId.OutBeforeThree;
         }
 
         /// <summary>

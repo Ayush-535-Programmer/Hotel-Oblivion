@@ -84,6 +84,7 @@ namespace HotelOblivion.Story
         public bool frontDoorsUnlocked;
         public bool cellarSealedByBypass;
         public bool bellShatteredByWard;
+        public bool vaultSealed;
 
         [Header("Narrative Progress")]
         public int clerkProvokeCount;
@@ -117,6 +118,7 @@ namespace HotelOblivion.Story
                 frontDoorsUnlocked = frontDoorsUnlocked,
                 cellarSealedByBypass = cellarSealedByBypass,
                 bellShatteredByWard = bellShatteredByWard,
+                vaultSealed = vaultSealed,
                 clerkProvokeCount = clerkProvokeCount,
                 currentObjectiveText = currentObjectiveText,
                 isAct3WarTableRead = isAct3WarTableRead,
